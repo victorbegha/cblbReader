@@ -1,0 +1,129 @@
+﻿
+
+<html>
+<head>
+   <title>Confederação Brasileira de Levantamentos Básicos</title>
+   <link rel="icon" href="../imagens/favicon.ico">
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta charset="utf-8">
+</head>
+
+<style>
+    .titcoluna    {  background-color:#B0C4DE; 
+                     color:#00008B; 
+                     font-family:"Tahoma"; 
+                     font-size: 14px; 
+                     text-align:center;
+                  }
+    .titcategoria {  background-color:#B0C4DE; 
+                     color:#00008B; 
+                     font-family:"Tahoma"; 
+                     font-size: 14px; 
+                     font-weight:bold;
+                     text-align:left;
+                  } 
+    .titatleta    {  background-color:#F0F8FF; 
+                     color:#00008B; 
+                     font-family:"Tahoma"; 
+                     font-size: 14px;
+                  }
+    .chamada      {  background-color:#F0F8FF; 
+                     color:#00008B; 
+                     font-family:"Tahoma"; 
+                     font-size: 12px; 
+                     text-decoration:none;
+                  }
+    .titcamp      {  font-family: tahoma;
+                     font-weight: bold;
+                     font-size: 22px;
+                     color: #0B610B;
+                     text-shadow: 0 2px 3px #999;
+                     padding: 10pt 0pt 0pt 20pt;
+                  }
+    .titfem       {  font-family: tahoma;
+                     font-weight: bold;
+                     font-size: 22px;
+                     padding: 10pt;
+                     color: #FA58F4;
+                     text-shadow: 0 2px 3px #999;
+                  }
+    .titmas       {  font-family: tahoma;
+                     font-weight: bold;
+                     font-size: 22px;
+                     padding: 10pt;
+                     color: #0000FF;
+                     text-shadow: 0 2px 3px #999;
+                  }
+    a:hover	      {  background-color: #FFFF99; 
+                     color: #B40404;
+                  }
+    table, td, th {  border: 1px solid; 
+                     border-color: #808080;
+                     padding: 1px;
+                  }
+
+   @media print{@page {size: landscape}}                  
+
+</style>
+
+
+<div class="container-fluid p-1">
+   <div class="row">
+      <div class="col-12 col-lg-12 titcamp">
+         CAMPEONATO PARANAENSE SUPINO EXPOFIT 2025 -          <br>
+         11/04/2025 a 13/04/2025      </div>
+   </div>
+</div>
+
+<label class="titfem">FEMININO</label>
+<div class="container-fluid noprint">
+    <div class="row">
+        <div class="col">
+            <span id="botao1" class="btn btn-secondary mb-2 mr-1" onclick="mostra(1)">RESULTADOS</span>
+            <span id="botao2" hidden class="btn btn-secondary mb-2 mr-2" onclick="mostra(2)">RESULTADOS - COEFICIENTE WILKS</span><span id="botao3"  class="btn btn-secondary mb-2 mr-2" onclick="mostra(2)">RESULTADOS - COEFICIENTE CLÁSSICO</span><span id="botao4"  class="btn btn-secondary mb-2 mr-2" onclick="mostra(3)">RESULTADOS - COEFICIENTE EQUIPADO</span>         </div>
+    </div>
+</div>
+<br>
+
+<!-- TABELA COM RESULTADOS -->
+<div class="container-fluid" id="resultados">
+   <table style="border-collapse:collapse; border-color:#808080;" width="100%">  <tr class="titcoluna"><td class="titcategoria" colspan="6">&nbspCategoria 63 kg</td><th colspan="05">Supino</th>      <th colspan="01">Total</th><th colspan="12">Colocação CLÁSSICO</th><th colspan="12">Colocação EQUIPADO</th>   </tr>   <tr class="titcoluna">      <td align=left>&nbspAtleta</td>      <td align=left>&nbspPaís</td>      <td>UF</td>      <td align=left>&nbspEquipe</td>      <td>Nascimento</td>      <td>Peso</td><td>1ª</td><td>2ª</td><td>3ª</td><td>&nbspMelhor&nbsp</td><td>&nbspPos&nbsp</td><td>&nbspGeral&nbsp</td><td>Indice&nbspGL</td><td>Teen</td><td>SJ</td><td>JR</td><td>OP</td><td>M1</td><td>M2</td><td>M3</td><td>M4</td><td>Novos</td><td>Aspirantes</td><td>Estreantes</td><td>Indice&nbspGL</td><td>Teen</td><td>SJ</td><td>JR</td><td>OP</td><td>M1</td><td>M2</td><td>M3</td><td>M4</td><td>Novos</td><td>Aspirantes</td><td>Estreantes</td></tr><tr class="titatleta"><td style="white-space: nowrap"  id="900893"  ><a href="atleta.php?CODIATL=900893&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspMICHAELLE MODESTO&nbsp</a></td><td>&nbspBRASIL&nbsp</td><td align=center>&nbspPR&nbsp</td><td style="white-space: nowrap">&nbspLEGION&nbsp</td><td align=center>&nbsp1993&nbsp</td><td align=center>&nbsp62,80&nbsp</td><td align=center BGCOLOR=#CCFF99>&nbsp70,0&nbsp</td><td align=center BGCOLOR=#CCFF99>&nbsp74,0&nbsp</td><td align=center BGCOLOR=#CCFF99>&nbsp78,0&nbsp</td><td align=center>78,0</td><td align=center><font color=#8B0000><b>&nbsp1º&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp78,0&nbsp</td><td align=center>&nbsp65,20&nbsp</td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp1º&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><tr class="titatleta"><td style="white-space: nowrap"  id="902888"  ><a href="atleta.php?CODIATL=902888&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspJAINE FABIELE CORDEIRO&nbsp</a></td><td>&nbspBRASIL&nbsp</td><td align=center>&nbspPR&nbsp</td><td style="white-space: nowrap">&nbspLEGION&nbsp</td><td align=center>&nbsp1999&nbsp</td><td align=center>&nbsp62,20&nbsp</td><td align=center BGCOLOR=#CCFF99>&nbsp42,5&nbsp</td><td align=center BGCOLOR=#CCFF99>&nbsp57,5&nbsp</td><td align=center BGCOLOR=#FFA07A><strike>&nbsp62,5&nbsp</td><td align=center>57,5</td><td align=center><font color=#8B0000><b>&nbsp2º&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp57,5&nbsp</td><td align=center>&nbsp48,33&nbsp</td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp2º&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td>  <tr><th colspan="47">&nbsp</th></tr>  <tr class="titcoluna"><td class="titcategoria" colspan="6">&nbspCategoria 69 kg</td><th colspan="05">Supino</th>      <th colspan="01">Total</th><th colspan="12">Colocação CLÁSSICO</th><th colspan="12">Colocação EQUIPADO</th>   </tr>   <tr class="titcoluna">      <td align=left>&nbspAtleta</td>      <td align=left>&nbspPaís</td>      <td>UF</td>      <td align=left>&nbspEquipe</td>      <td>Nascimento</td>      <td>Peso</td><td>1ª</td><td>2ª</td><td>3ª</td><td>&nbspMelhor&nbsp</td><td>&nbspPos&nbsp</td><td>&nbspGeral&nbsp</td><td>Indice&nbspGL</td><td>Teen</td><td>SJ</td><td>JR</td><td>OP</td><td>M1</td><td>M2</td><td>M3</td><td>M4</td><td>Novos</td><td>Aspirantes</td><td>Estreantes</td><td>Indice&nbspGL</td><td>Teen</td><td>SJ</td><td>JR</td><td>OP</td><td>M1</td><td>M2</td><td>M3</td><td>M4</td><td>Novos</td><td>Aspirantes</td><td>Estreantes</td></tr><tr class="titatleta"><td style="white-space: nowrap"  id="902882"  ><a href="atleta.php?CODIATL=902882&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspTHATIANE LEOCADIA&nbsp</a></td><td>&nbspBRASIL&nbsp</td><td align=center>&nbspPR&nbsp</td><td style="white-space: nowrap">&nbspTHE GRINDERS&nbsp</td><td align=center>&nbsp1983&nbsp</td><td align=center>&nbsp67,30&nbsp</td><td align=center BGCOLOR=#CCFF99>&nbsp55,0&nbsp</td><td align=center BGCOLOR=#CCFF99>&nbsp62,5&nbsp</td><td align=center BGCOLOR=#FFA07A><strike>&nbsp65,0&nbsp</td><td align=center>62,5</td><td align=center><font color=#8B0000><b>&nbsp1º&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp62,5&nbsp</td><td align=center>&nbsp50,41&nbsp</td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp1º&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td><td align=center><font color=#8B0000><b>&nbsp&nbsp</b></font></td>   </tr></table><br><br><table align=center style="border-collapse:collapse; border-color:#808080;" width="20%">  <tr class="titcoluna">     <th colspan="2">ATLETAS CLÁSSICO</th>  </tr>  <tr class="titcoluna">     <td>CATEGORIA</td>     <td>ATLETAS</td>  </tr><tr class="titatleta">   <td>&nbspOpen</td>   <td align=center><b>&nbsp2&nbsp</b></td></tr><tr class="titatleta">   <td>&nbspMaster 1</td>   <td align=center><b>&nbsp1&nbsp</b></td></tr></table><br></div>
+
+<!-- GERA TABELA EM ORDEM DE MELHORES INDICES - CLASSICO -->
+<div class="container-fluid" id="indiceClassico" hidden>
+   <table style="border-collapse:collapse; border-color:#808080;" width="100%";>   <tr class="titcoluna">      <td>Nome</td>      <td>País</td>      <td>UF</td>      <td>Equipe</td>      <td>Nascimento</td>      <td>Peso</td>      <td>Categoria</td>      <td>&nbspTotal&nbsp</td><td>Indice&nbspGL</td>   </tr><tr class="titatleta">   <td style="white-space: nowrap"  id="900893"  ><a href="atleta.php?CODIATL=900893&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspMICHAELLE MODESTO&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspPR&nbsp</td>   <td style="white-space: nowrap">&nbspLEGION&nbsp</td>   <td align=center>&nbsp1993&nbsp</td>   <td align=center>&nbsp62,80&nbsp</td><td class="titcategoria" align=center>&nbsp63 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp78,0&nbsp</td><td align=center>&nbsp65,20&nbsp</td></tr><tr class="titatleta">   <td style="white-space: nowrap"  id="902882"  ><a href="atleta.php?CODIATL=902882&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspTHATIANE LEOCADIA&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspPR&nbsp</td>   <td style="white-space: nowrap">&nbspTHE GRINDERS&nbsp</td>   <td align=center>&nbsp1983&nbsp</td>   <td align=center>&nbsp67,30&nbsp</td><td class="titcategoria" align=center>&nbsp69 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp62,5&nbsp</td><td align=center>&nbsp50,41&nbsp</td></tr><tr class="titatleta">   <td style="white-space: nowrap"  id="902888"  ><a href="atleta.php?CODIATL=902888&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspJAINE FABIELE CORDEIRO&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspPR&nbsp</td>   <td style="white-space: nowrap">&nbspLEGION&nbsp</td>   <td align=center>&nbsp1999&nbsp</td>   <td align=center>&nbsp62,20&nbsp</td><td class="titcategoria" align=center>&nbsp63 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp57,5&nbsp</td><td align=center>&nbsp48,33&nbsp</td></tr></table></div>
+
+<!-- GERA TABELA EM ORDEM DE MELHORES INDICES - EQUIPADO -->
+<div class="container-fluid" id="indiceEquipado" hidden>
+   </div>
+
+<script>
+    mostra(1);
+    function mostra(tela) {
+        document.getElementById('resultados').hidden = true;
+        document.getElementById('indiceClassico').hidden = true;
+        document.getElementById('indiceEquipado').hidden = true;
+        document.getElementById('botao1').style.background = '#8FBC8F';
+        document.getElementById('botao2').style.background = '#8FBC8F';
+        document.getElementById('botao3').style.background = '#8FBC8F';
+        document.getElementById('botao4').style.background = '#8FBC8F';
+        if (tela == 1) {
+            document.getElementById('resultados').hidden = false;
+            document.getElementById('botao1').style.background = '#2E8B57';
+        }
+        if (tela == 2) {
+            document.getElementById('indiceClassico').hidden = false;
+            document.getElementById('botao2').style.background = '#2E8B57';
+            document.getElementById('botao3').style.background = '#2E8B57';
+        }
+        if (tela == 3) {
+            document.getElementById('indiceEquipado').hidden = false;
+            document.getElementById('botao4').style.background = '#2E8B57';
+        }
+    }
+</script>

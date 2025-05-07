@@ -1,0 +1,61 @@
+const utils = require('./utils.js');
+
+function fixName(name) {
+  name = utils.titleCase(name);
+
+  let namesToReplace = [
+    ['Morgana Oliveira', 'Morgana Corrêa de Oliveira'],
+    ['Anais Sawczuk', 'Anaís Sawczuk'],
+    ['Larissa Regina Inocencio Eugenio', 'Larissa Regina Inocêncio Eugênio'],
+    ['Jose Correa', 'José Corrêa'],
+    ['Jose ', 'José '],
+    ['Eudson José Leite de Lima', 'Eudson Lima'],
+    ['Joao ', 'João '],
+    ['Andre ', 'André '],
+    ['Conceicao', 'Conceição'],
+    ['Conceiçao', 'Conceição'],
+    ['Erica', 'Érica'],
+    ['Irani Barbosa', 'Irani Rodrigues Barbosa'],
+    ['Cicera Batista Tavares', 'Cícera Tavares'],
+    ['Zenie Kauane', 'Kauane Zenie'],
+    // sketchy ones:
+    ['Luisa Simei Bergholz', 'Luisa Simei Dos Santos'],
+    ['Monica', 'Mônica'],
+    ['Sergio', 'Sérgio'],
+    ['Andre de Souza Garcia', 'André Garcia'],
+    ['Eduardo Alves Saramago', 'Eduardo Saramago'],
+    ['D?antonio', 'D\'Antonio'],
+    ['Turnambey Claudio', 'Turnambey Cláudio'],
+    ['Gusmao', 'Gusmão'],
+    ['Cleverson Luis', 'Cleverson Luís'],
+    ['Flavio Araujo', 'Flávio Araújo'],
+    ['Marcos Gandra', 'Marcos Vinicius Gandra de Souza'],
+    ['Renan Ribeiro', 'Renan Vitor de Andrade Ribeiro'],
+    ['Carita Andrea', 'Cárita Andréa']    
+  ];
+
+  namesToReplace.forEach(function (pair) {
+    name = name.replace(pair[0], pair[1]);
+  });
+
+  return name.trim();
+}
+
+
+function fppsXlsSpecifics(name) {
+  name = utils.titleCase(name);
+
+  let namesToReplace = [
+    ['Rafaela Silva', 'Rafaela Mendizabal'],
+    ['Matheus Santos', 'Matheus dos Santos'],
+    ['Marcos Souza', 'Marcos Vinicius Gandra de Souza'],
+  ];
+
+  namesToReplace.forEach(function (pair) {
+    name = name.replace(pair[0], pair[1]);
+  });
+
+  return name.trim();
+}
+
+module.exports = { fixName, fppsXlsSpecifics };
