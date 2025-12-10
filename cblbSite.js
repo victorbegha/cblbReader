@@ -6,6 +6,8 @@ const utils = require('./utils.js');
 const baseUrl = 'https://www.powerlifting-ipf.com.br/php/resultados.php';
 const htmlFolder = './temp';
 
+const usePost = true;
+
 function isValidResultsPage(html) {
   return html.includes('Categoria ');
 }
@@ -31,7 +33,8 @@ async function getHtml(url) {
               return;
             });
           } else {
-            return '';
+            resolve('')
+            return;
           }
         })
         .on('error', function (err) {
@@ -45,7 +48,52 @@ async function getHtml(url) {
   });
 }
 
-async function getMeetEventsInfo(meetUrl) {
+async function postHtml(baseUrl, federation, meetCode, tourney, sex) {
+  return new Promise(async function (resolve, reject) {
+    let html = '';
+    //console.log('trying to get ' + url);
+
+    try {
+      const requestBody = `${encodeURI('CODICAM')}=${encodeURI(meetCode)}&${encodeURI('FEDECAM')}=${encodeURI(federation)}&${encodeURI('TORNEIO')}=${encodeURI(tourney)}&${encodeURI('SEXO')}=${encodeURI(sex)}`;
+
+      const options = {
+        hostname: 'www.powerlifting-ipf.com.br',
+        port: 443,
+        path: '/php/resultados.php',
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'Content-Length': Buffer.byteLength(requestBody),
+          'User-Agent': 'Node/18.19.1'
+        },
+      };
+
+      let req = https.request(options, function (res) {
+        res.setEncoding('utf8');
+
+        let responseBody = '';
+
+        // Build JSON string from response chunks.
+        res.on('data', (chunk) => (responseBody = responseBody + chunk));
+        res.on('end', function () {
+          res.statusCode !== 200 ? resolve('') : resolve(responseBody);
+          return;
+        });
+      });
+
+      req.write(requestBody);
+      req.end();
+      req.on('error', function (e) {
+        reject(e);
+      });
+    } catch (e) {
+      resolve('');
+      return;
+    }
+  });
+}
+
+async function getMeetEventsInfo(meetUrl, baseUrl, meetCode, federation) {
   // clears the output folder
   utils.clearAndRecreateFolder(htmlFolder);
 
@@ -58,6 +106,11 @@ async function getMeetEventsInfo(meetUrl) {
 
     let femaleHtml = await getHtml(femaleUrl);
     let maleHtml = await getHtml(maleUrl);
+
+    if (usePost) {
+      femaleHtml = await postHtml(baseUrl, federation, meetCode, i, 'F');
+      maleHtml = await postHtml(baseUrl, federation, meetCode, i, 'M');
+    }
 
     let femaleExists = isValidResultsPage(femaleHtml);
     let maleExists = isValidResultsPage(maleHtml);
@@ -99,7 +152,13 @@ async function getMeetEventsInfo(meetUrl) {
 async function requestMeetHtml(federation, meetCode) {
   let meetUrl = baseUrl + '?CODICAM=' + meetCode + '&FEDECAM=' + federation;
 
-  return await getMeetEventsInfo(meetUrl);
+  return await getMeetEventsInfo(meetUrl, baseUrl, meetCode, federation);
 }
 
-module.exports = { requestMeetHtml };
+async function requestNewMeetHtml(federation, meetCode) {
+  let meetUrl = baseUrl + '?CODICAM=' + meetCode + '&FEDECAM=' + federation;
+  
+  return await getMeetEventsInfo(meetUrl, baseUrl, meetCode, federation);
+}
+
+module.exports = { requestMeetHtml, requestNewMeetHtml };

@@ -142,6 +142,8 @@ function convertResultsHtmlToJson(meetEventInfo) {
   htmlContent = htmlContent.match(/<!-- TABELA COM RESULTADOS -->.+?<\/table>/)[0];
   htmlContent = htmlContent.replaceAll(/&nbsp;/g, '');
   htmlContent = htmlContent.replaceAll(/&nbsp/g, '');
+  htmlContent = htmlContent.replaceAll(/&times;/g, '');
+  htmlContent = htmlContent.replaceAll(/&times/g, '');
   htmlContent = htmlContent.replace(/<font.+?>/g, '');
   htmlContent = htmlContent.replace(/<\/font>/g, '');
   htmlContent = htmlContent.replace(/<a.+?>/g, '');
@@ -152,8 +154,21 @@ function convertResultsHtmlToJson(meetEventInfo) {
   htmlContent = htmlContent.replace(/style=".+?"/g, '');
   htmlContent = htmlContent.replace(/bgcolor=".+?"/g, '');
 
+  let wasPost = true;
+  if (wasPost) {
+    htmlContent = htmlContent.replace(/\\"/g, '"');
+  }
+
   // end of each category
   htmlContent = htmlContent.replaceAll('<tr><th colspan="47">', '<!--CATEND--><tr><th colspan="47">');
+  htmlContent = htmlContent.replaceAll('<tr><th colspan="23">', '<!--CATEND--><tr><th colspan="23">'); // wasPost
+  htmlContent = htmlContent.replaceAll('<tr><th colspan="24">', '<!--CATEND--><tr><th colspan="24">'); // wasPost
+  htmlContent = htmlContent.replaceAll('<tr><th colspan="25">', '<!--CATEND--><tr><th colspan="25">'); // wasPost
+  htmlContent = htmlContent.replaceAll('<tr><th colspan="26">', '<!--CATEND--><tr><th colspan="26">'); // wasPost
+  htmlContent = htmlContent.replaceAll('<tr><th colspan="27">', '<!--CATEND--><tr><th colspan="27">'); // wasPost
+  htmlContent = htmlContent.replaceAll('<tr><th colspan="28">', '<!--CATEND--><tr><th colspan="28">'); // wasPost
+  htmlContent = htmlContent.replaceAll('<tr><th colspan="29">', '<!--CATEND--><tr><th colspan="29">'); // wasPost
+  htmlContent = htmlContent.replaceAll(/<tr><th colspan="\d{2}"/g, '<!--CATEND--><tr><th colspan="29">'); // wasPost
   if (htmlContent.includes('/tbody')) {
     htmlContent = htmlContent.replaceAll('</tbody>', '<!--CATEND--></tbody>'); // final one
   } else {
@@ -163,7 +178,9 @@ function convertResultsHtmlToJson(meetEventInfo) {
   // failed lifts
   htmlContent = htmlContent.replaceAll('<strike>', '-');
   htmlContent = htmlContent.replaceAll('</strike>', '');
+  htmlContent = htmlContent.replaceAll('<td class="nolift">', '<td>-');
 
+  // cleanup
   htmlContent = htmlContent.replaceAll('&nbsp;', '');
   htmlContent = htmlContent.replaceAll('&nbsp;', '');
   htmlContent = htmlContent.replaceAll('&nbsp;', '');
@@ -171,7 +188,7 @@ function convertResultsHtmlToJson(meetEventInfo) {
   utils.writeStringToFile(htmlContent, './tester.html');
 
   // Begin
-  let categoryRegex = /<tr class="titcoluna"><td class="titcategoria" colspan="6">Categoria (?<weightCat>\+?\d+).+?<\/tr>.+?CATEND/g;
+  let categoryRegex = /<tr class="titcoluna"><td class="titcategoria" colspan="\d">Categoria (?<weightCat>\+?\d+).+?<\/tr>.+?CATEND/g;
   let matches = htmlContent.matchAll(categoryRegex);
   let asArray = Array.from(matches);
   for (let matchIndex = 0; matchIndex < asArray.length; matchIndex++) {
@@ -187,7 +204,7 @@ function convertResultsHtmlToJson(meetEventInfo) {
     let columns = [];
 
     // Processes first header line
-    let mainHeaderRegex = /<tr class="titcoluna"><td class="titcategoria" colspan="6">Categoria .+?<\/tr>/; // not global
+    let mainHeaderRegex = /<tr class="titcoluna"><td class="titcategoria" colspan="\d">Categoria .+?<\/tr>/; // not global
     let mainHeader = categoryText.match(mainHeaderRegex);
     if (!mainHeader) {
       // big error
@@ -217,6 +234,9 @@ function convertResultsHtmlToJson(meetEventInfo) {
     categoryText = categoryText.replace(subHeader[0], ''); // removes the sub header line from the overall text
     let columnIndex = 0;
     for (let subHeaderColumn of subHeader[0].matchAll(/<td.*?>(?<columnContent>.+?)<\/td>/g)) {
+      if (!columns[columnIndex]) {
+        break;
+      }
       columns[columnIndex].sub = subHeaderColumn.groups['columnContent'];
       columnIndex++;
     }
@@ -235,6 +255,10 @@ function convertResultsHtmlToJson(meetEventInfo) {
 
       let columnIndex = 0;
       for (let athleteColumn of athleteLine[0].matchAll(/<td.*?>(?<columnContent>.*?)<\/td>/g)) {
+        if (!columns[columnIndex]) {
+          break;
+        }
+
         let columnContent = athleteColumn.groups['columnContent'];
         let columnName = columns[columnIndex].main + '_' + columns[columnIndex].sub;
         if (columns[columnIndex].oplName) {
@@ -264,7 +288,9 @@ function convertResultsHtmlToJson(meetEventInfo) {
         columnIndex++;
       }
 
-      athletes.push(athlete);
+      if (athlete.Name && athlete.Name != 'Atleta') {
+        athletes.push(athlete);
+      }
     }
   }
 
@@ -541,7 +567,7 @@ async function processXlsMeet(xlsEventData) {
     let meetEventInfo = {
       event: table.event,
       sex: table.sex,
-      date: xlsEventData.meetDate
+      date: xlsEventData.meetDate,
     };
     meetEventInfo.athletes = await xlsReader.processXlsFile(table);
     meetEventInfo = fixBomboutsAndDqs(meetEventInfo);
@@ -571,7 +597,24 @@ async function main() {
   //await processCblbMeet('2024-11-23', 'Brazil', 'MG', 'Uberlândia', 'Copa MG de Powerlifting', 'MG', 5);
   //await processCblbMeet('2024-11-23', 'Brazil', 'MG', 'Uberlândia', 'Copa MG de Supino', 'MG', 6);
   //await processCblbMeet('2025-02-19', 'Brazil', 'SC', 'Navegantes', 'Campeonato Brasileiro de Powerlifting Clássico e Supino', 'BR', 73);
-  await processCblbMeet('2025-04-11', 'Brazil', 'PR', 'Curitiba', 'Campeonato Paranaense de Powerlifting\, Supino e Terra Expofit', 'PR', 7);
+  //await processCblbMeet('2025-04-11', 'Brazil', 'PR', 'Curitiba', 'Campeonato Paranaense de Powerlifting\, Supino e Terra Expofit', 'PR', 7);
+
+  //cblbSite.requestNewMeetHtml('PR', 7)
+
+  //await processCblbMeet('2025-04-28', 'Brazil', 'SP', 'São Paulo', 'Campeonato Brasileiro de Powerlifting Sub-Júnior/Júnior e Universitário', 'BR', 75);
+  //await processCblbMeet('2025-04-28', 'Brazil', 'SP', 'São Paulo', 'Campeonato Brasileiro de Powerlifting Equipado', 'BR', 74);
+
+  //await processCblbMeet('2025-05-17', 'Brazil', 'SC', 'Blumenau', 'Copa SC de Powerlifting Supino e Terra', 'SC', 11);
+  //await processCblbMeet('2025-05-24', 'Brazil', 'MG', 'Belo Horizonte', 'Copa MG de Supino e Terra', 'MG', 8);
+  //await processCblbMeet('2025-05-24', 'Brazil', 'MG', 'Belo Horizonte', 'Copa MG de Supino e Terra', 'MG', 9);
+  //await processCblbMeet('2025-07-08', 'Brazil', 'SP', 'Ribeirão Preto', 'Copa MG de Supino e Terra', 'BR', 76);
+  //await processCblbMeet('2025-07-08', 'Brazil', 'SP', 'Ribeirão Preto', 'Campeonato Paulista de Powerlifting e Supino', 'BR', 77);
+  //await processCblbMeet('2025-07-19', 'Brazil', 'PR', 'Campina Grande do Sul', 'Campeonato Paranaense Powerlifting SubJr Jr Universitário e Equipado', 'PR', 8);
+  //await processCblbMeet('2025-08-07', 'Brazil', 'MG', 'Uberlândia', 'Campeonato Mineiro de Powerlifting e Supino', 'MG', 10);
+  //await processCblbMeet('2025-08-07', 'Brazil', 'MG', 'Uberlândia', 'Campeonato Mineiro de Powerlifting e Supino', 'MG', 12);
+  //await processCblbMeet('2025-08-16', 'Brazil', 'SC', 'Joinville', 'Campeonato Catarinense de Supino e Terra', 'SC', 12);
+  await processCblbMeet('2025-08-16', 'Brazil', 'SC', 'Joinville', 'Campeonato Catarinense de Supino e Terra', 'SC', 13);
+  //
 
   return;
 
@@ -605,7 +648,7 @@ async function main() {
       },
     ],
   };
-/*
+  /*
   xlsEventData = {
     meetDate: '2022-06-18',
     meetCountry: 'Brazil',
@@ -623,6 +666,7 @@ async function main() {
     ],
   };*/
 
+  /*
   xlsEventData = {
     meetDate: '2023-03-10',
     meetCountry: 'Brazil',
@@ -643,11 +687,11 @@ async function main() {
         sex: 'F',
         equipment: 'Raw',
         event: 'D',
-      }
+      },
     ],
   };
 
-  await processXlsMeet(xlsEventData);
+  await processXlsMeet(xlsEventData);*/
 }
 
 main();

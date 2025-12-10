@@ -27,11 +27,23 @@ function fixName(name) {
     ['D?antonio', 'D\'Antonio'],
     ['Turnambey Claudio', 'Turnambey Cláudio'],
     ['Gusmao', 'Gusmão'],
-    ['Cleverson Luis', 'Cleverson Luís'],
+    ['Cleverson Luis', 'Cléverson Luís'],
     ['Flavio Araujo', 'Flávio Araújo'],
+    ['Otavio', 'Otávio'],
     ['Marcos Gandra', 'Marcos Vinicius Gandra de Souza'],
     ['Renan Ribeiro', 'Renan Vitor de Andrade Ribeiro'],
-    ['Carita Andrea', 'Cárita Andréa']    
+    ['Carita Andrea', 'Cárita Andréa'],
+    ['Goncalves', 'Gonçalves'],
+    ['Maria Vitoria Gauterio Bernadote', 'Maria Vitória Gauterio Bernadote'],
+    ['Vitoria', 'Vitória'],
+    ['Olicio', 'Olício'],
+    ['Simoes', 'Simões'],
+    ['Julio Maciel', 'Júlio Maciel'],
+    ['Julio Cesar Conrado', 'Júlio César Conrado'],
+    ['Patricio', 'Patrício'],
+    ['Borges de Araujo', 'Borges de Araújo'],
+    ['Debora Cristiane', 'Débora Cristiane'],
+    ['Assuncao', 'Assunção']
   ];
 
   namesToReplace.forEach(function (pair) {
