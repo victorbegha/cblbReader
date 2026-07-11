@@ -1,20 +1,137 @@
 ﻿
-
+<!DOCTYPE html>
 <html>
 <head>
-   <title>Confederação Brasileira de Levantamentos Básicos</title>
-   <link rel="icon" href="../imagens/favicon.ico">
+	<title>Confederação Brasileira de Levantamentos Básicos</title>
+	<link rel="shortcut icon" href="../imagens/logo.png" type="image/x-icon"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta charset="utf-8">
 	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
   	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta charset="utf-8">
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.1/jquery.min.js" type="text/javascript"></script>
+	<link href="../LIB/styles/estilos.css" rel="stylesheet" type="text/css" media="all">
 </head>
+
+<body id="top">
+	
+<header> 
+	<div id="logo">
+		<div class="row m-0 p-0">
+			<div class="col-12 col-lg-2">
+				<a href="pagina.php"><img class="m-0 p-0" style="height: 90px" src="../imagens/logo.png"  alt="CBLB - Confederação Brasileira de Levantamentos Básicos"></a>
+			</div>
+			<div class="col-12 col-lg-10 titulo titulomargem">
+				<span>Confederação Brasileira de Levantamentos Básicos</span>
+			</div>
+		</div>
+	</div>
+
+	<div id="menu1">
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-12 col-lg-10 m-0 p-0">
+					<a class="menu-link" href="#menu">Menu</a>
+					<nav id="menu" class="menu text-nowrap">
+						<ul>
+							<li class="has-submenu mr-lg-5" id="federacao">
+								<a href="#">SOBRE A CBLB</a>
+								<ul class="sub-menu">
+									<li><a href="../paginas/powerlifting.php">Powerlifting</a></li>
+									<li><a href="../paginas/cblb.php">A CBLB</a></li>
+									<li><a href="../paginas/balancos.php">Balanço</a></li>
+									<li><a href="../paginas/diretoria.php">Diretoria</a></li>
+									<li><a href="../paginas/comissoes.php">Comissões</a></li>
+									<li><a href="../paginas/arbitros.php">Árbitros</a></li>
+									<li><a href="../paginas/federacoes.php">Federações</a></li>
+									<li><a href="../paginas/contato.php">Contato</a></li>
+									<li><a href="../paginas/atletas.php">Atletas</a></li>
+									<li><a href="../ROTINAS/login.php" target="_blank">Login</a></li>
+								</ul>
+							</li>
+							<li class="has-submenu mr-lg-5" id="campeonatos">
+								<a href="#">CAMPEONATOS</a>
+								<ul class="sub-menu">
+									<li><a href="../paginas/calendario.php">Calendário</a></li>
+									<li><a href="../paginas/convites.php">Convites</a></li>
+									<li><a href="../paginas/nominacoes.php">Nominações</a></li>
+									<li><a href="../paginas/campeonatos.php">Resultados</a></li>
+									<li><a href="../paginas/recordes.php?MODO=1">Recordes</a></li>
+									<li><a href="../paginas/transmissoes.php">Transmissões</a></li>
+								</ul>
+							</li>
+							<li class="has-submenu mr-lg-5" id="regras">
+								<a href="#">REGRAS/NORMAS</a>
+								<ul class="sub-menu">
+									<li><a href="../paginas/regras.php">Regras Técnicas</a></li>
+									<li><a href="../paginas/equipamentos.php">Equipamentos Autorizados</a></li>
+									<li><a href="../paginas/criteriosparticipacao.php">Critérios para Participação em Campeonatos</a></li>
+									<li><a href="../paginas/formulas.php">Fórmula IPF / GL Points</a></li>
+								</ul>
+							</li>
+							<li class="has-submenu" id="anti_doping">
+								<a href="#">ANTI-DOPING</a>
+								<ul class="sub-menu">
+									<li><a href="../paginas/antidoping.php">Regulamento</a></li>
+									<li><a href="../paginas/substanciasproibidas.php">Lista de Substâncias Proibidas</a></li>
+									<li><a href="../paginas/informativo.php">Informativo</a></li>
+								</ul>
+							</li>
+						</ul>
+					</nav>	
+				</div>
+
+				<div class="col-12 col-lg-2 mt-1 mb-2">
+					<a href="https://www.facebook.com/Powerlifting.CBLB/" target="_blank"><img src="../imagens/facebook.png"></img></a>
+    		    	<a href="https://www.instagram.com/powerliftingbrazil_ipf/" target="_blank"><img src="../imagens/instagram.png"></img></a>
+        			<a href="https://www.youtube.com/channel/UCgfcUESh3_pQMgqtMG5aUxw" target="_blank"><img src="../imagens/youtube.png"></img></a>
+					<a href="https://www.sbdapparel.com/" target="_blank"><img src="../imagens/sbd.png"></img></a>
+	    		</div>
+	    	</div>
+    	</div>
+    </div>
+
+</header>
+	
+<script>
+jQuery( document ).ready( function( $ ) {
+
+	var	$menu = $('#menu'),
+	 	$menulink = $('.menu-link'),
+	  	$menuTrigger = $('.has-submenu > a');
+
+		$menulink.click(function(e) {
+		e.preventDefault();
+		$menulink.toggleClass('active');
+		$menu.toggleClass('active');
+	});
+
+	$menuTrigger.click(function(e) {
+		e.preventDefault();
+		var $this = $(this);
+		$this.toggleClass('active').next('ul').toggleClass('active');
+	});
+
+});
+
+</script>
+
+<script type="text/javascript">
+(function($) {
+$(window).scroll(function() {
+if ($(document).scrollTop() > 50) {
+	$('header').addClass('shrink'); } 
+else 
+	{ $('header').removeClass('shrink'); }
+});
+
+})(jQuery);
+</script>
 
 <style>
 
-   .titcoluna     {  background-color: #e0dbcb;
+   .titcolunax     {  background-color: #e0dbcb;
                      color: black;
                      font-family:"Tahoma"; 
                      font-size: 14px; 
@@ -22,13 +139,38 @@
                      text-align: center;
                   }
 
-   .titcategoria  {  background-color: #e0dbcb;
+   .titcoluna     {  background-color: #E6E6E6;
+                     color: black;
+                     font-family:"Tahoma"; 
+                     font-size: 14px; 
+                     font-weight: normal;
+                     text-align: center;
+                  }
+
+   .titcategoriax  {  background-color: #e0dbcb;
                      color: black; 
                      font-family:"Tahoma"; 
                      font-size: 14px; 
                      font-weight:bold;
                      text-align:left;
                   } 
+
+   .titcategoria  {  font-family: Tahoma;
+                     font-weight: bold;
+                     font-size: 14px;
+                     text-align: left;
+                     background-color: #CCCCCC;        
+                     color: black;
+                  }
+
+   .titexercicio  {  font-family: Tahoma;
+                     font-weight: bold;
+                     font-size: 14px;
+                     text-align: center;
+                     background-color: #CCCCCC;        
+                     color: black;
+                  }
+
 
    .titatleta     {  background-color: white;
                      color: black;
@@ -67,15 +209,6 @@
                      text-shadow: 0 2px 3px #999;
                   }
 
-   a:hover	      {  background-color: #FFFF99; 
-                     color: #B40404;
-                  }
-
-   table, td, th  {  border: 1px solid; 
-                     border-color: #808080;
-                     padding: 1px;
-                  }
-
    .lift          {  text-align: center;
                      background-color: #d9f5bc;
                   }
@@ -91,6 +224,12 @@
 
    .posicao       {  text-align: center;  }
 
+   table, td, th  {  border: 1px solid; 
+                     border-color: #808080;
+                     padding: 1px;
+                  }
+
+   .hidden-td 		{	display: none;  }
 
    @media print{@page {size: landscape}}                  
 
@@ -100,8 +239,8 @@
 <div class="container-fluid p-1">
    <div class="row">
       <div class="col-12 col-lg-12 titcamp">
-         CAMPEONATO CATARINENSE DE LEV. TERRA -          <br>
-         16/09/2025 a 17/09/2025      </div>
+         CAMPEONATO BRASILEIRO DE SUPINO EQUIPADO - 2026 -          <br>
+         22/02/2026 a 01/03/2026      </div>
    </div>
 </div>
 
@@ -112,31 +251,36 @@
         <div class="col">
             <span id="botao1" class="btn btn-secondary mb-2 mr-1" onclick="mostra(1)" style="background-color: #2E8B57">RESULTADOS</span>
             <span id="botao2" class="btn btn-secondary mb-2 mr-1" onclick="mostra(2)" style="background-color: #8FBC8F">RESULTADOS (SINTETIZADOS)</span>
-            <span id="botao3" hidden class="btn btn-secondary mb-2 mr-2" onclick="mostra(3)" style="background-color: #8FBC8F">RESULTADOS - COEFICIENTE WILKS</span><span id="botao4"  class="btn btn-secondary mb-2 mr-2" onclick="mostra(3)" style="background-color: #8FBC8F">RESULTADOS - COEFICIENTE CLÁSSICO</span><span id="botao5"  class="btn btn-secondary mb-2 mr-2" onclick="mostra(4)" style="background-color: #8FBC8F">RESULTADOS - COEFICIENTE EQUIPADO</span>         </div>
+            <span id="botao3" hidden class="btn btn-secondary mb-2 mr-2" onclick="mostra(3)" style="background-color: #8FBC8F">RESULTADOS - COEFICIENTE WILKS</span><span id="botao4" hidden class="btn btn-secondary mb-2 mr-2" onclick="mostra(3)" style="background-color: #8FBC8F">RESULTADOS - COEFICIENTE CLÁSSICO</span><span id="botao5"  class="btn btn-secondary mb-2 mr-2" onclick="mostra(4)" style="background-color: #8FBC8F">RESULTADOS - COEFICIENTE EQUIPADO</span>         </div>
     </div>
 </div>
 <br>
 
 <!-- TABELA COM RESULTADOS -->
 <div class="container-fluid" id="resultados">
-   <table style="border-collapse:collapse; border-color:#808080;" width="100%">  <tr class="titcoluna"><td class="titcategoria" colspan="5">&nbspCategoria 47 kg</td><th colspan="05">Levantamento Terra</th>      <th colspan="01">Total</th><th colspan="7">Colocação CLÁSSICO</th><th colspan="2">Colocação EQUIPADO</th>   </tr>   <tr class="titcoluna">      <td align=left>&nbspAtleta</td>      <td>UF</td>      <td align=left>&nbspEquipe</td>      <td>Nascimento</td>      <td>Peso</td><td>1ª</td><td>2ª</td><td>3ª</td><td>&nbspMelhor&nbsp</td><td>&nbspPos&nbsp</td><td>&nbspGeral&nbsp</td><td>Indice&nbspGL</td><td>SJ</td><td>OP</td><td>M1</td><td>M2</td><td>M4</td><td>Estreantes</td><td>Indice&nbspGL</td><td>OP</td></tr><tr class="titatleta"><td style="white-space: nowrap"  id="903086"  ><a href="atleta.php?CODIATL=903086&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspMARIA LUISA BORJAS&nbsp</a></td><td align=center>&nbspSC&nbsp</td><td style="white-space: nowrap">&nbspVIDA E SAUDE&nbsp</td><td align=center>&nbsp1983&nbsp</td><td align=center>&nbsp46,60&nbsp</td><td class="lift">&nbsp95,0&nbsp</td><td class="lift">&nbsp100,0&nbsp</td><td class="lift">&nbsp110,0&nbsp</td><td align=center>110,0</td><td class="posicao"><b>&nbsp1&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp110,0&nbsp</td><td align=center>&nbsp30,75&nbsp</td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp1&nbsp</b></td><td align=center><b>&nbsp1&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td></td><td align=center><b>&nbsp&nbsp</b></td><tr class="titatleta"><td style="white-space: nowrap"  id="903335"  ><a href="atleta.php?CODIATL=903335&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspMELISSA GABRIELA LIMA DA MAIA&nbsp</a></td><td align=center>&nbspSC&nbsp</td><td style="white-space: nowrap">&nbspHEMY NUTRIÇÃO E PERFORMANCE&nbsp</td><td align=center>&nbsp2000&nbsp</td><td align=center>&nbsp0,00&nbsp</td><td class="zerou">&times;</td><td class="zerou">&times;</td><td class="zerou">&times;</td><td></td><td></td><td align=center BGCOLOR=#FFFF99>&nbsp0,0&nbsp</td><td></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td></td><td align=center><b>&nbsp&nbsp</b></td>  <tr><th colspan="31">&nbsp</th></tr>  <tr class="titcoluna"><td class="titcategoria" colspan="5">&nbspCategoria 52 kg</td><th colspan="05">Levantamento Terra</th>      <th colspan="01">Total</th><th colspan="7">Colocação CLÁSSICO</th><th colspan="2">Colocação EQUIPADO</th>   </tr>   <tr class="titcoluna">      <td align=left>&nbspAtleta</td>      <td>UF</td>      <td align=left>&nbspEquipe</td>      <td>Nascimento</td>      <td>Peso</td><td>1ª</td><td>2ª</td><td>3ª</td><td>&nbspMelhor&nbsp</td><td>&nbspPos&nbsp</td><td>&nbspGeral&nbsp</td><td>Indice&nbspGL</td><td>SJ</td><td>OP</td><td>M1</td><td>M2</td><td>M4</td><td>Estreantes</td><td>Indice&nbspGL</td><td>OP</td></tr><tr class="titatleta"><td style="white-space: nowrap"  id="902711"  ><a href="atleta.php?CODIATL=902711&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspLYENARA CAMARGO LEAL WINCKLER&nbsp</a></td><td align=center>&nbspSC&nbsp</td><td style="white-space: nowrap">&nbspDANIEL FONTOURA POWERLIFTING&nbsp</td><td align=center>&nbsp1987&nbsp</td><td align=center>&nbsp51,70&nbsp</td><td class="lift">&nbsp90,0&nbsp</td><td class="lift">&nbsp97,5&nbsp</td><td class="lift">&nbsp102,5&nbsp</td><td align=center>102,5</td><td class="posicao"><b>&nbsp1&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp102,5&nbsp</td><td align=center>&nbsp26,01&nbsp</td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp1&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td></td><td align=center><b>&nbsp&nbsp</b></td>  <tr><th colspan="31">&nbsp</th></tr>  <tr class="titcoluna"><td class="titcategoria" colspan="5">&nbspCategoria 57 kg</td><th colspan="05">Levantamento Terra</th>      <th colspan="01">Total</th><th colspan="7">Colocação CLÁSSICO</th><th colspan="2">Colocação EQUIPADO</th>   </tr>   <tr class="titcoluna">      <td align=left>&nbspAtleta</td>      <td>UF</td>      <td align=left>&nbspEquipe</td>      <td>Nascimento</td>      <td>Peso</td><td>1ª</td><td>2ª</td><td>3ª</td><td>&nbspMelhor&nbsp</td><td>&nbspPos&nbsp</td><td>&nbspGeral&nbsp</td><td>Indice&nbspGL</td><td>SJ</td><td>OP</td><td>M1</td><td>M2</td><td>M4</td><td>Estreantes</td><td>Indice&nbspGL</td><td>OP</td></tr><tr class="titatleta"><td style="white-space: nowrap"  id="900972"  ><a href="atleta.php?CODIATL=900972&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspJANICE JOAN SAVORY&nbsp</a></td><td align=center>&nbspSC&nbsp</td><td style="white-space: nowrap">&nbspAssociação Catarinense de Levantamentos Básicos&nbsp</td><td align=center>&nbsp1988&nbsp</td><td align=center>&nbsp54,20&nbsp</td><td class="lift">&nbsp130,0&nbsp</td><td class="lift">&nbsp137,5&nbsp</td><td class="lift">&nbsp142,5&nbsp</td><td align=center>142,5</td><td class="posicao"><b>&nbsp1&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp142,5&nbsp</td><td align=center>&nbsp34,76&nbsp</td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp1&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td></td><td align=center><b>&nbsp&nbsp</b></td>  <tr><th colspan="31">&nbsp</th></tr>  <tr class="titcoluna"><td class="titcategoria" colspan="5">&nbspCategoria 63 kg</td><th colspan="05">Levantamento Terra</th>      <th colspan="01">Total</th><th colspan="7">Colocação CLÁSSICO</th><th colspan="2">Colocação EQUIPADO</th>   </tr>   <tr class="titcoluna">      <td align=left>&nbspAtleta</td>      <td>UF</td>      <td align=left>&nbspEquipe</td>      <td>Nascimento</td>      <td>Peso</td><td>1ª</td><td>2ª</td><td>3ª</td><td>&nbspMelhor&nbsp</td><td>&nbspPos&nbsp</td><td>&nbspGeral&nbsp</td><td>Indice&nbspGL</td><td>SJ</td><td>OP</td><td>M1</td><td>M2</td><td>M4</td><td>Estreantes</td><td>Indice&nbspGL</td><td>OP</td></tr><tr class="titatleta"><td style="white-space: nowrap"  id="903334"  ><a href="atleta.php?CODIATL=903334&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspMARIA ZENAIDE SCHWALBE PANEITZ&nbsp</a></td><td align=center>&nbspSC&nbsp</td><td style="white-space: nowrap">&nbspAssociação Catarinense de Levantamentos Básicos&nbsp</td><td align=center>&nbsp1656&nbsp</td><td align=center>&nbsp59,90&nbsp</td><td class="nolift">&nbsp95,0&nbsp</td><td class="lift">&nbsp95,0&nbsp</td><td class="lift">&nbsp100,0&nbsp</td><td align=center>100,0</td><td class="posicao"><b>&nbsp1&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp100,0&nbsp</td><td align=center>&nbsp22,63&nbsp</td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp1&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td></td><td align=center><b>&nbsp&nbsp</b></td>  <tr><th colspan="31">&nbsp</th></tr>  <tr class="titcoluna"><td class="titcategoria" colspan="5">&nbspCategoria 69 kg</td><th colspan="05">Levantamento Terra</th>      <th colspan="01">Total</th><th colspan="7">Colocação CLÁSSICO</th><th colspan="2">Colocação EQUIPADO</th>   </tr>   <tr class="titcoluna">      <td align=left>&nbspAtleta</td>      <td>UF</td>      <td align=left>&nbspEquipe</td>      <td>Nascimento</td>      <td>Peso</td><td>1ª</td><td>2ª</td><td>3ª</td><td>&nbspMelhor&nbsp</td><td>&nbspPos&nbsp</td><td>&nbspGeral&nbsp</td><td>Indice&nbspGL</td><td>SJ</td><td>OP</td><td>M1</td><td>M2</td><td>M4</td><td>Estreantes</td><td>Indice&nbspGL</td><td>OP</td></tr><tr class="titatleta"><td style="white-space: nowrap"  id="179"  ><a href="atleta.php?CODIATL=179&TCADATL=SC  " class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspMAYARA DA ROSA SPROTTE&nbsp</a></td><td align=center>&nbspSC&nbsp</td><td style="white-space: nowrap">&nbspAssociação Catarinense de Levantamentos Básicos&nbsp</td><td align=center>&nbsp1989&nbsp</td><td align=center>&nbsp67,80&nbsp</td><td class="lift">&nbsp175,0&nbsp</td><td class="lift">&nbsp185,0&nbsp</td><td class="lift">&nbsp192,5&nbsp</td><td align=center>192,5</td><td class="posicao"><b>&nbsp1&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp192,5&nbsp</td><td></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center>&nbsp33,39&nbsp</td><td align=center><b>&nbsp1&nbsp</b></td><tr class="titatleta"><td style="white-space: nowrap"  id="5"  ><a href="atleta.php?CODIATL=5&TCADATL=SC  " class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspALESSANDRA CAMILA SCHAEFER&nbsp</a></td><td align=center>&nbspSC&nbsp</td><td style="white-space: nowrap">&nbspRUDI BAMBAM&nbsp</td><td align=center>&nbsp1998&nbsp</td><td align=center>&nbsp64,00&nbsp</td><td class="lift">&nbsp155,0&nbsp</td><td class="lift">&nbsp160,0&nbsp</td><td class="nolift">&nbsp165,0&nbsp</td><td align=center>160,0</td><td class="posicao"><b>&nbsp2&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp160,0&nbsp</td><td align=center>&nbsp34,66&nbsp</td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp1&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td></td><td align=center><b>&nbsp&nbsp</b></td><tr class="titatleta"><td style="white-space: nowrap"  id="903324"  ><a href="atleta.php?CODIATL=903324&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspGIOVANA NUNES DE SOUZA&nbsp</a></td><td align=center>&nbspSC&nbsp</td><td style="white-space: nowrap">&nbspX-LARGE&nbsp</td><td align=center>&nbsp1972&nbsp</td><td align=center>&nbsp65,40&nbsp</td><td class="lift">&nbsp125,0&nbsp</td><td class="lift">&nbsp135,0&nbsp</td><td class="lift">&nbsp145,0&nbsp</td><td align=center>145,0</td><td class="posicao"><b>&nbsp3&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp145,0&nbsp</td><td align=center>&nbsp30,99&nbsp</td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp2&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp1&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td></td><td align=center><b>&nbsp&nbsp</b></td><tr class="titatleta"><td style="white-space: nowrap"  id="901513"  ><a href="atleta.php?CODIATL=901513&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspHEMILY GONCALVES DE ALMEIDA&nbsp</a></td><td align=center>&nbspSC&nbsp</td><td style="white-space: nowrap">&nbspHEMY NUTRIÇÃO E PERFORMANCE&nbsp</td><td align=center>&nbsp1990&nbsp</td><td align=center>&nbsp67,70&nbsp</td><td class="lift">&nbsp110,0&nbsp</td><td class="lift">&nbsp125,0&nbsp</td><td class="nolift">&nbsp137,5&nbsp</td><td align=center>125,0</td><td class="posicao">&nbsp4&nbsp</td><td align=center BGCOLOR=#FFFF99>&nbsp125,0&nbsp</td><td align=center>&nbsp26,18&nbsp</td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp3&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td></td><td align=center><b>&nbsp&nbsp</b></td>  <tr><th colspan="31">&nbsp</th></tr>  <tr class="titcoluna"><td class="titcategoria" colspan="5">&nbspCategoria 76 kg</td><th colspan="05">Levantamento Terra</th>      <th colspan="01">Total</th><th colspan="7">Colocação CLÁSSICO</th><th colspan="2">Colocação EQUIPADO</th>   </tr>   <tr class="titcoluna">      <td align=left>&nbspAtleta</td>      <td>UF</td>      <td align=left>&nbspEquipe</td>      <td>Nascimento</td>      <td>Peso</td><td>1ª</td><td>2ª</td><td>3ª</td><td>&nbspMelhor&nbsp</td><td>&nbspPos&nbsp</td><td>&nbspGeral&nbsp</td><td>Indice&nbspGL</td><td>SJ</td><td>OP</td><td>M1</td><td>M2</td><td>M4</td><td>Estreantes</td><td>Indice&nbspGL</td><td>OP</td></tr><tr class="titatleta"><td style="white-space: nowrap"  id="903323"  ><a href="atleta.php?CODIATL=903323&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspVIVIANE WILBERTE&nbsp</a></td><td align=center>&nbspSC&nbsp</td><td style="white-space: nowrap">&nbspX-LARGE&nbsp</td><td align=center>&nbsp1986&nbsp</td><td align=center>&nbsp74,70&nbsp</td><td class="lift">&nbsp145,0&nbsp</td><td class="lift">&nbsp160,0&nbsp</td><td class="lift">&nbsp175,0&nbsp</td><td align=center>175,0</td><td class="posicao"><b>&nbsp1&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp175,0&nbsp</td><td align=center>&nbsp34,79&nbsp</td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp1&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td></td><td align=center><b>&nbsp&nbsp</b></td><tr class="titatleta"><td style="white-space: nowrap"  id="903321"  ><a href="atleta.php?CODIATL=903321&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspDANIELA ORNELLAS ARINO&nbsp</a></td><td align=center>&nbspSC&nbsp</td><td style="white-space: nowrap">&nbspX-LARGE&nbsp</td><td align=center>&nbsp1981&nbsp</td><td align=center>&nbsp73,80&nbsp</td><td class="lift">&nbsp145,0&nbsp</td><td class="lift">&nbsp157,5&nbsp</td><td class="lift">&nbsp157,5&nbsp</td><td align=center>157,5</td><td class="posicao"><b>&nbsp2&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp157,5&nbsp</td><td align=center>&nbsp31,50&nbsp</td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp2&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td></td><td align=center><b>&nbsp&nbsp</b></td><tr class="titatleta"><td style="white-space: nowrap"  id="903032"  ><a href="atleta.php?CODIATL=903032&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspEDUARDA BLASZKOVSKY RIBEIRO&nbsp</a></td><td align=center>&nbspSC&nbsp</td><td style="white-space: nowrap">&nbspBRÜSKE TEAM&nbsp</td><td align=center>&nbsp2009&nbsp</td><td align=center>&nbsp74,80&nbsp</td><td class="lift">&nbsp120,0&nbsp</td><td class="lift">&nbsp135,0&nbsp</td><td class="lift">&nbsp142,5&nbsp</td><td align=center>142,5</td><td class="posicao"><b>&nbsp3&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp142,5&nbsp</td><td align=center>&nbsp28,31&nbsp</td><td align=center><b>&nbsp1&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td></td><td align=center><b>&nbsp&nbsp</b></td><tr class="titatleta"><td style="white-space: nowrap"  id="900982"  ><a href="atleta.php?CODIATL=900982&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspSTEFANI DE LIMA&nbsp</a></td><td align=center>&nbspSC&nbsp</td><td style="white-space: nowrap">&nbspAssociação Catarinense de Levantamentos Básicos&nbsp</td><td align=center>&nbsp2000&nbsp</td><td align=center>&nbsp73,70&nbsp</td><td class="lift">&nbsp115,0&nbsp</td><td class="lift">&nbsp120,0&nbsp</td><td class="lift">&nbsp125,0&nbsp</td><td align=center>125,0</td><td class="posicao">&nbsp4&nbsp</td><td align=center BGCOLOR=#FFFF99>&nbsp125,0&nbsp</td><td align=center>&nbsp25,01&nbsp</td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp1&nbsp</b></td><td></td><td align=center><b>&nbsp&nbsp</b></td>  <tr><th colspan="31">&nbsp</th></tr>  <tr class="titcoluna"><td class="titcategoria" colspan="5">&nbspCategoria 84 kg</td><th colspan="05">Levantamento Terra</th>      <th colspan="01">Total</th><th colspan="7">Colocação CLÁSSICO</th><th colspan="2">Colocação EQUIPADO</th>   </tr>   <tr class="titcoluna">      <td align=left>&nbspAtleta</td>      <td>UF</td>      <td align=left>&nbspEquipe</td>      <td>Nascimento</td>      <td>Peso</td><td>1ª</td><td>2ª</td><td>3ª</td><td>&nbspMelhor&nbsp</td><td>&nbspPos&nbsp</td><td>&nbspGeral&nbsp</td><td>Indice&nbspGL</td><td>SJ</td><td>OP</td><td>M1</td><td>M2</td><td>M4</td><td>Estreantes</td><td>Indice&nbspGL</td><td>OP</td></tr><tr class="titatleta"><td style="white-space: nowrap"  id="821"  ><a href="atleta.php?CODIATL=821&TCADATL=SC  " class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspBRUNA BISOL&nbsp</a></td><td align=center>&nbspSC&nbsp</td><td style="white-space: nowrap">&nbspRUDI BAMBAM&nbsp</td><td align=center>&nbsp1997&nbsp</td><td align=center>&nbsp77,40&nbsp</td><td class="lift">&nbsp215,0&nbsp</td><td class="lift">&nbsp225,0&nbsp</td><td class="lift">&nbsp235,0&nbsp</td><td align=center>235,0</td><td class="posicao"><b>&nbsp1&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp235,0&nbsp</td><td align=center>&nbsp45,94&nbsp</td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp1&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td></td><td align=center><b>&nbsp&nbsp</b></td>  <tr><th colspan="31">&nbsp</th></tr>  <tr class="titcoluna"><td class="titcategoria" colspan="5">&nbspCategoria +84 kg</td><th colspan="05">Levantamento Terra</th>      <th colspan="01">Total</th><th colspan="7">Colocação CLÁSSICO</th><th colspan="2">Colocação EQUIPADO</th>   </tr>   <tr class="titcoluna">      <td align=left>&nbspAtleta</td>      <td>UF</td>      <td align=left>&nbspEquipe</td>      <td>Nascimento</td>      <td>Peso</td><td>1ª</td><td>2ª</td><td>3ª</td><td>&nbspMelhor&nbsp</td><td>&nbspPos&nbsp</td><td>&nbspGeral&nbsp</td><td>Indice&nbspGL</td><td>SJ</td><td>OP</td><td>M1</td><td>M2</td><td>M4</td><td>Estreantes</td><td>Indice&nbspGL</td><td>OP</td></tr><tr class="titatleta"><td style="white-space: nowrap"  id="903030"  ><a href="atleta.php?CODIATL=903030&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspFERNANDA DOLNY&nbsp</a></td><td align=center>&nbspSC&nbsp</td><td style="white-space: nowrap">&nbspBRÜSKE TEAM&nbsp</td><td align=center>&nbsp1996&nbsp</td><td align=center>&nbsp103,70&nbsp</td><td class="lift">&nbsp160,0&nbsp</td><td class="lift">&nbsp172,5&nbsp</td><td class="lift">&nbsp182,5&nbsp</td><td align=center>182,5</td><td class="posicao"><b>&nbsp1&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp182,5&nbsp</td><td align=center>&nbsp32,24&nbsp</td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp1&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td></td><td align=center><b>&nbsp&nbsp</b></td><tr class="titatleta"><td style="white-space: nowrap"  id="903330"  ><a href="atleta.php?CODIATL=903330&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspALINE TATIANE LENHAVERDE&nbsp</a></td><td align=center>&nbspSC&nbsp</td><td style="white-space: nowrap">&nbspX-LARGE&nbsp</td><td align=center>&nbsp1987&nbsp</td><td align=center>&nbsp0,00&nbsp</td><td class="zerou">&times;</td><td class="zerou">&times;</td><td class="zerou">&times;</td><td></td><td></td><td align=center BGCOLOR=#FFFF99>&nbsp0,0&nbsp</td><td></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td></td><td align=center><b>&nbsp&nbsp</b></td>   </tr></table><br><br><table align=center style="border-collapse:collapse; border-color:#808080;" width="20%">  <tr class="titcoluna">     <th style="white-space: nowrap" colspan="2">&nbspATLETAS CLÁSSICO&nbsp</th>  </tr>  <tr class="titcoluna">     <td>CATEGORIA</td>     <td>ATLETAS</td>  </tr><tr class="titatleta">   <td>&nbspSub-Júnior</td>   <td align=center><b>&nbsp1&nbsp</b></td></tr><tr class="titatleta">   <td>&nbspOpen</td>   <td align=center><b>&nbsp12&nbsp</b></td></tr><tr class="titatleta">   <td>&nbspMaster 1</td>   <td align=center><b>&nbsp1&nbsp</b></td></tr><tr class="titatleta">   <td>&nbspMaster 2</td>   <td align=center><b>&nbsp1&nbsp</b></td></tr><tr class="titatleta">   <td>&nbspMaster 4</td>   <td align=center><b>&nbsp1&nbsp</b></td></tr><tr class="titatleta">   <td>&nbspEstreantes</td>   <td align=center><b>&nbsp2&nbsp</b></td></tr></table><br><br><table align=center style="border-collapse:collapse; border-color:#808080;" width="20%">  <tr class="titcoluna">     <th style="white-space: nowrap" colspan="2">&nbspATLETAS EQUIPADOS&nbsp</th>  </tr>  <tr class="titcoluna">     <td>CATEGORIA</td>     <td>ATLETAS</td>  </tr><tr class="titatleta">    <td>&nbspOpen</td>    <td align=center><b>&nbsp1&nbsp</b></td></tr></table><br></div>
+   <table id="tabela" style="border-collapse:collapse; border-color:#808080;" width="100%">  <tr class="titcoluna"><td class="titcategoria" colspan="5">&nbspCategoria 52 kg</td><th class="titexercicio" colspan="05">Supino</th>      <th class="titexercicio" colspan="01">Total</th><th class="titexercicio" style="white-space: nowrap" colspan="4">Colocação EQUIPADO</th>   </tr>  <tr class="titcoluna">  		<td class="hidden-td">CODIATL</td>  		<td class="hidden-td">TCADATL</td>      <td align=left>&nbspAtleta</td>      <td>UF</td>      <td align=left>&nbspEquipe</td>      <td>&nbspNascimento&nbsp</td>      <td>Peso</td><td>1ª</td><td>2ª</td><td>3ª</td><td>&nbspMelhor&nbsp</td><td>&nbspPos&nbsp</td><td>&nbspGeral&nbsp</td><td>Indice&nbspGL</td><td>JR</td><td>OP</td><td>M1</td></tr><tr class="titatleta">	<td class="hidden-td">901852</td>	<td class="hidden-td">SITE</td>   <td style="white-space: nowrap"><a class="chamada" title="Clique no nome do atleta para exibir informações">&nbspMAYARA ROCHA&nbsp</a></td><td align=center>&nbspPB&nbsp</td><td style="white-space: nowrap">&nbspSELEÇÃO PARAIBANA&nbsp</td><td align=center>&nbsp1992&nbsp</td><td align=center>&nbsp49,10&nbsp</td><td class="lift">&nbsp92,5&nbsp</td><td class="lift">&nbsp97,5&nbsp</td><td class="nolift">&nbsp103,0&nbsp</td><td align=center>97,5</td><td class="posicao"><b>&nbsp1&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp97,5&nbsp</td><td align=center>&nbsp70,95&nbsp</td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp1&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td>  <tr><th colspan="26">&nbsp</th></tr>  <tr class="titcoluna"><td class="titcategoria" colspan="5">&nbspCategoria 69 kg</td><th class="titexercicio" colspan="05">Supino</th>      <th class="titexercicio" colspan="01">Total</th><th class="titexercicio" style="white-space: nowrap" colspan="4">Colocação EQUIPADO</th>   </tr>  <tr class="titcoluna">  		<td class="hidden-td">CODIATL</td>  		<td class="hidden-td">TCADATL</td>      <td align=left>&nbspAtleta</td>      <td>UF</td>      <td align=left>&nbspEquipe</td>      <td>&nbspNascimento&nbsp</td>      <td>Peso</td><td>1ª</td><td>2ª</td><td>3ª</td><td>&nbspMelhor&nbsp</td><td>&nbspPos&nbsp</td><td>&nbspGeral&nbsp</td><td>Indice&nbspGL</td><td>JR</td><td>OP</td><td>M1</td></tr><tr class="titatleta">	<td class="hidden-td">902239</td>	<td class="hidden-td">SITE</td>   <td style="white-space: nowrap"><a class="chamada" title="Clique no nome do atleta para exibir informações">&nbspLUIZA DUARTE&nbsp</a></td><td align=center>&nbspPR&nbsp</td><td style="white-space: nowrap">&nbspFPPS&nbsp</td><td align=center>&nbsp2003&nbsp</td><td align=center>&nbsp67,50&nbsp</td><td class="lift">&nbsp57,5&nbsp</td><td class="lift">&nbsp62,5&nbsp</td><td class="lift">&nbsp70,0&nbsp</td><td align=center>70,0</td><td class="posicao"><b>&nbsp1&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp70,0&nbsp</td><td align=center>&nbsp40,54&nbsp</td><td align=center><b>&nbsp1&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp&nbsp</b></td>  <tr><th colspan="26">&nbsp</th></tr>  <tr class="titcoluna"><td class="titcategoria" colspan="5">&nbspCategoria 76 kg</td><th class="titexercicio" colspan="05">Supino</th>      <th class="titexercicio" colspan="01">Total</th><th class="titexercicio" style="white-space: nowrap" colspan="4">Colocação EQUIPADO</th>   </tr>  <tr class="titcoluna">  		<td class="hidden-td">CODIATL</td>  		<td class="hidden-td">TCADATL</td>      <td align=left>&nbspAtleta</td>      <td>UF</td>      <td align=left>&nbspEquipe</td>      <td>&nbspNascimento&nbsp</td>      <td>Peso</td><td>1ª</td><td>2ª</td><td>3ª</td><td>&nbspMelhor&nbsp</td><td>&nbspPos&nbsp</td><td>&nbspGeral&nbsp</td><td>Indice&nbspGL</td><td>JR</td><td>OP</td><td>M1</td></tr><tr class="titatleta">	<td class="hidden-td">951</td>	<td class="hidden-td">BR  </td>   <td style="white-space: nowrap"><a class="chamada" title="Clique no nome do atleta para exibir informações">&nbspIOLANDA COSTA ZOLYONE&nbsp</a></td><td align=center>&nbspSP&nbsp</td><td style="white-space: nowrap">&nbspACADEMIA FÁBRICA&nbsp</td><td align=center>&nbsp1977&nbsp</td><td align=center>&nbsp74,60&nbsp</td><td class="lift">&nbsp125,0&nbsp</td><td class="lift">&nbsp130,0&nbsp</td><td class="lift">&nbsp132,5&nbsp</td><td align=center>132,5</td><td class="posicao"><b>&nbsp1&nbsp</b></font></td><td align=center BGCOLOR=#FFFF99>&nbsp132,5&nbsp</td><td align=center>&nbsp72,84&nbsp</td><td align=center><b>&nbsp&nbsp</b></td><td align=center><b>&nbsp1&nbsp</b></td><td align=center><b>&nbsp1&nbsp</b></td>   </tr></table><br><table style="margin: 0 auto; width: 20%; border-collapse:collapse; border-color:#808080;">  <tr class="titexercicio">     <th style="white-space: nowrap" colspan="2">&nbspATLETAS EQUIPADOS&nbsp</th>  </tr>  <tr class="titcoluna">     <td>CATEGORIA</td>     <td>ATLETAS</td>  </tr><tr class="titatleta">    <td>&nbspJúnior</td>    <td align=center><b>&nbsp1&nbsp</b></td></tr><tr class="titatleta">    <td>&nbspOpen</td>    <td align=center><b>&nbsp2&nbsp</b></td></tr><tr class="titatleta">    <td>&nbspMaster 1</td>    <td align=center><b>&nbsp1&nbsp</b></td></tr></table><br></div>
 
 <!-- GERA TABELA EM ORDEM DE MELHORES INDICES - CLASSICO -->
 <div class="container-fluid" id="indiceClassico" hidden>
-   <table style="border-collapse:collapse; border-color:#808080;" width="100%";>   <tr class="titcoluna">      <td>Nome</td>      <td>País</td>      <td>UF</td>      <td>Equipe</td>      <td>Nascimento</td>      <td>Peso</td>      <td>Categoria</td>      <td>&nbspTotal&nbsp</td><td>Indice&nbspGL</td>   </tr><tr class="titatleta">   <td style="white-space: nowrap"  id="821"  ><a href="atleta.php?CODIATL=821&TCADATL=SC  " class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspBRUNA BISOL&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspSC&nbsp</td>   <td style="white-space: nowrap">&nbspRUDI BAMBAM&nbsp</td>   <td align=center>&nbsp1997&nbsp</td>   <td align=center>&nbsp77,40&nbsp</td><td align=center>&nbsp84 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp235,0&nbsp</td><td align=center>&nbsp45,94&nbsp</td></tr><tr class="titatleta">   <td style="white-space: nowrap"  id="903323"  ><a href="atleta.php?CODIATL=903323&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspVIVIANE WILBERTE&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspSC&nbsp</td>   <td style="white-space: nowrap">&nbspX-LARGE&nbsp</td>   <td align=center>&nbsp1986&nbsp</td>   <td align=center>&nbsp74,70&nbsp</td><td align=center>&nbsp76 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp175,0&nbsp</td><td align=center>&nbsp34,79&nbsp</td></tr><tr class="titatleta">   <td style="white-space: nowrap"  id="900972"  ><a href="atleta.php?CODIATL=900972&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspJANICE JOAN SAVORY&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspSC&nbsp</td>   <td style="white-space: nowrap">&nbspAssociação Catarinense de Levantamentos Básicos&nbsp</td>   <td align=center>&nbsp1988&nbsp</td>   <td align=center>&nbsp54,20&nbsp</td><td align=center>&nbsp57 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp142,5&nbsp</td><td align=center>&nbsp34,76&nbsp</td></tr><tr class="titatleta">   <td style="white-space: nowrap"  id="5"  ><a href="atleta.php?CODIATL=5&TCADATL=SC  " class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspALESSANDRA CAMILA SCHAEFER&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspSC&nbsp</td>   <td style="white-space: nowrap">&nbspRUDI BAMBAM&nbsp</td>   <td align=center>&nbsp1998&nbsp</td>   <td align=center>&nbsp64,00&nbsp</td><td align=center>&nbsp69 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp160,0&nbsp</td><td align=center>&nbsp34,66&nbsp</td></tr><tr class="titatleta">   <td style="white-space: nowrap"  id="903030"  ><a href="atleta.php?CODIATL=903030&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspFERNANDA DOLNY&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspSC&nbsp</td>   <td style="white-space: nowrap">&nbspBRÜSKE TEAM&nbsp</td>   <td align=center>&nbsp1996&nbsp</td>   <td align=center>&nbsp103,70&nbsp</td><td align=center>&nbsp+84 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp182,5&nbsp</td><td align=center>&nbsp32,24&nbsp</td></tr><tr class="titatleta">   <td style="white-space: nowrap"  id="903321"  ><a href="atleta.php?CODIATL=903321&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspDANIELA ORNELLAS ARINO&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspSC&nbsp</td>   <td style="white-space: nowrap">&nbspX-LARGE&nbsp</td>   <td align=center>&nbsp1981&nbsp</td>   <td align=center>&nbsp73,80&nbsp</td><td align=center>&nbsp76 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp157,5&nbsp</td><td align=center>&nbsp31,50&nbsp</td></tr><tr class="titatleta">   <td style="white-space: nowrap"  id="903324"  ><a href="atleta.php?CODIATL=903324&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspGIOVANA NUNES DE SOUZA&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspSC&nbsp</td>   <td style="white-space: nowrap">&nbspX-LARGE&nbsp</td>   <td align=center>&nbsp1972&nbsp</td>   <td align=center>&nbsp65,40&nbsp</td><td align=center>&nbsp69 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp145,0&nbsp</td><td align=center>&nbsp30,99&nbsp</td></tr><tr class="titatleta">   <td style="white-space: nowrap"  id="903086"  ><a href="atleta.php?CODIATL=903086&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspMARIA LUISA BORJAS&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspSC&nbsp</td>   <td style="white-space: nowrap">&nbspVIDA E SAUDE&nbsp</td>   <td align=center>&nbsp1983&nbsp</td>   <td align=center>&nbsp46,60&nbsp</td><td align=center>&nbsp47 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp110,0&nbsp</td><td align=center>&nbsp30,75&nbsp</td></tr><tr class="titatleta">   <td style="white-space: nowrap"  id="903032"  ><a href="atleta.php?CODIATL=903032&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspEDUARDA BLASZKOVSKY RIBEIRO&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspSC&nbsp</td>   <td style="white-space: nowrap">&nbspBRÜSKE TEAM&nbsp</td>   <td align=center>&nbsp2009&nbsp</td>   <td align=center>&nbsp74,80&nbsp</td><td align=center>&nbsp76 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp142,5&nbsp</td><td align=center>&nbsp28,31&nbsp</td></tr><tr class="titatleta">   <td style="white-space: nowrap"  id="901513"  ><a href="atleta.php?CODIATL=901513&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspHEMILY GONCALVES DE ALMEIDA&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspSC&nbsp</td>   <td style="white-space: nowrap">&nbspHEMY NUTRIÇÃO E PERFORMANCE&nbsp</td>   <td align=center>&nbsp1990&nbsp</td>   <td align=center>&nbsp67,70&nbsp</td><td align=center>&nbsp69 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp125,0&nbsp</td><td align=center>&nbsp26,18&nbsp</td></tr><tr class="titatleta">   <td style="white-space: nowrap"  id="902711"  ><a href="atleta.php?CODIATL=902711&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspLYENARA CAMARGO LEAL WINCKLER&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspSC&nbsp</td>   <td style="white-space: nowrap">&nbspDANIEL FONTOURA POWERLIFTING&nbsp</td>   <td align=center>&nbsp1987&nbsp</td>   <td align=center>&nbsp51,70&nbsp</td><td align=center>&nbsp52 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp102,5&nbsp</td><td align=center>&nbsp26,01&nbsp</td></tr><tr class="titatleta">   <td style="white-space: nowrap"  id="900982"  ><a href="atleta.php?CODIATL=900982&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspSTEFANI DE LIMA&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspSC&nbsp</td>   <td style="white-space: nowrap">&nbspAssociação Catarinense de Levantamentos Básicos&nbsp</td>   <td align=center>&nbsp2000&nbsp</td>   <td align=center>&nbsp73,70&nbsp</td><td align=center>&nbsp76 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp125,0&nbsp</td><td align=center>&nbsp25,01&nbsp</td></tr><tr class="titatleta">   <td style="white-space: nowrap"  id="903334"  ><a href="atleta.php?CODIATL=903334&TCADATL=SITE" class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspMARIA ZENAIDE SCHWALBE PANEITZ&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspSC&nbsp</td>   <td style="white-space: nowrap">&nbspAssociação Catarinense de Levantamentos Básicos&nbsp</td>   <td align=center>&nbsp1656&nbsp</td>   <td align=center>&nbsp59,90&nbsp</td><td align=center>&nbsp63 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp100,0&nbsp</td><td align=center>&nbsp22,63&nbsp</td></tr></table></div>
+   </div>
 
 <!-- GERA TABELA EM ORDEM DE MELHORES INDICES - EQUIPADO -->
 <div class="container-fluid" id="indiceEquipado" hidden>
-   <table style="border-collapse:collapse; border-color:#808080;" width="100%";>   <tr class="titcoluna">      <td>Nome</td>      <td>País</td>      <td>UF</td>      <td>Equipe</td>      <td>Nascimento</td>      <td>Peso</td>      <td>Categoria</td>      <td>&nbspTotal&nbsp</td><td>Indice&nbspGL</td>   </tr><tr class="titatleta">   <td style="white-space: nowrap"  id="179"  ><a href="atleta.php?CODIATL=179&TCADATL=SC  " class="chamada" target="_blank" title="Clique no nome do atleta para exibir informações">&nbspMAYARA DA ROSA SPROTTE&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspSC&nbsp</td>   <td style="white-space: nowrap">&nbspAssociação Catarinense de Levantamentos Básicos&nbsp</td>   <td align=center>&nbsp1989&nbsp</td>   <td align=center>&nbsp67,80&nbsp</td><td align=center>&nbsp69 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp192,5&nbsp</td><td align=center>&nbsp33,39&nbsp</td></tr></table></div>
+   <table id="tabela" style="border-collapse:collapse; border-color:#808080;" width="100%";>   <tr class="titexercicio">  		<td class="hidden-td">CODIATL</td>  		<td class="hidden-td">TCADATL</td>      <td>Nome</td>      <td>País</td>      <td>UF</td>      <td>Equipe</td>      <td>&nbspNascimento&nbsp</td>      <td>Peso</td>      <td>Categoria</td>      <td>&nbspTotal&nbsp</td><td>Indice&nbspGL</td>   </tr><tr class="titatleta">	<td class="hidden-td">951</td>	<td class="hidden-td">BR  </td>   <td style="white-space: nowrap"><a class="chamada" title="Clique no nome do atleta para exibir informações">&nbspIOLANDA COSTA ZOLYONE&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspSP&nbsp</td>   <td style="white-space: nowrap">&nbspACADEMIA FÁBRICA&nbsp</td>   <td align=center>&nbsp1977&nbsp</td>   <td align=center>&nbsp74,60&nbsp</td><td align=center>&nbsp76 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp132,5&nbsp</td><td align=center>&nbsp72,84&nbsp</td></tr><tr class="titatleta">	<td class="hidden-td">901852</td>	<td class="hidden-td">SITE</td>   <td style="white-space: nowrap"><a class="chamada" title="Clique no nome do atleta para exibir informações">&nbspMAYARA ROCHA&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspPB&nbsp</td>   <td style="white-space: nowrap">&nbspSELEÇÃO PARAIBANA&nbsp</td>   <td align=center>&nbsp1992&nbsp</td>   <td align=center>&nbsp49,10&nbsp</td><td align=center>&nbsp52 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp97,5&nbsp</td><td align=center>&nbsp70,95&nbsp</td></tr><tr class="titatleta">	<td class="hidden-td">902239</td>	<td class="hidden-td">SITE</td>   <td style="white-space: nowrap"><a class="chamada" title="Clique no nome do atleta para exibir informações">&nbspLUIZA DUARTE&nbsp</a></td>   <td align=center>&nbspBRASIL&nbsp</td>   <td align=center>&nbspPR&nbsp</td>   <td style="white-space: nowrap">&nbspFPPS&nbsp</td>   <td align=center>&nbsp2003&nbsp</td>   <td align=center>&nbsp67,50&nbsp</td><td align=center>&nbsp69 kg</td>   <td align=center BGCOLOR=#FFFF99>&nbsp70,0&nbsp</td><td align=center>&nbsp40,54&nbsp</td></tr></table></div>
 
 <form action="./resultados.php" id="formChama" target="_self" method="post">
-    <input type="text" id="CODICAM" name="CODICAM"  hidden value="13">
-    <input type="text" id="FEDECAM" name="FEDECAM"  hidden value="SC">
+    <input type="text" id="CODICAM" name="CODICAM"  hidden value="82">
+    <input type="text" id="FEDECAM" name="FEDECAM"  hidden value="BR">
     <input type="text" id="TORNEIO" name="TORNEIO"  hidden value="0">
     <input type="text" id="SEXO"    name="SEXO"     hidden value="F">
     <input type="text" id="MODELO"  name="MODELO"   hidden value="A">
     <input type="text" id="BOTAO"   name="BOTAO"    hidden value="1">
 
+</form>
+
+<form action="./atleta.php" id="formAtleta" target="_blank" method="post">
+    <input type="text" id="CODIATL" name="CODIATL" hidden>
+    <input type="text" id="TCADATL" name="TCADATL" hidden>
 </form>
 
 <script>
@@ -175,4 +319,43 @@
             document.getElementById('BOTAO').value = 5;
         }
     }
+
+    $('#tabela tbody').on('click', 'tr', function() {
+		var linhaClicada = $(this);
+      var atleta  = (linhaClicada.find('td:first').text()).trim();
+		var tipocad = linhaClicada.find('td:nth-child(2)').text();
+      if (atleta != 'CODIATL')	{ chama(atleta, tipocad); }
+	});
+
+	function chama(atleta, tipocad) {
+		document.getElementById("CODIATL").value = atleta;
+		document.getElementById("TCADATL").value = tipocad;
+		document.getElementById("formAtleta").submit();
+	}
+
 </script>
+
+<a id="backtotop" href="#top"><i class="fa fa-chevron-up"></i></a> 
+
+<br>
+<br>
+<footer>
+	<div class="container">
+		<span>Desenvolvimento e Hospedagem
+			<a href="https://www.padraoinformatica.com.br/" target="_blank"><img src="../imagens/logo_padrao.png" width="70" height="40"></img></a>
+		</span>
+	</div>
+</footer>
+
+</body>
+</html>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.1/jquery.min.js" type="text/javascript"></script>
+<script src="../LIB/scripts/jquery.min.js"></script>
+<script src="../LIB/scripts/jquery.backtotop.js"></script>
+<script src="../LIB/scripts/jquery.mobilemenu.js"></script>
+<script src="../LIB/scripts/jquery.flexslider-min.js"></script>
+<script src="../JS/datatables/jquery.dataTables.js"></script>
+<script src="../JS/datatables/dataTables.bootstrap4.js"></script>
+<script src="../JS/sb-admin.min.js" type="text/javascript"></script>
+<script src="../JS/sb-admin-datatables.min.js" type="text/javascript"></script>

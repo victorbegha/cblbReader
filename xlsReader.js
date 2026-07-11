@@ -38,6 +38,29 @@ function powerliftingColumnPositions() {
   return map;
 }
 
+function powerliftingCearaColumnPositions() {
+  const map = new Map([
+    [1, 'LastName'],
+    [2, 'FirstName'],
+    [3, 'BodyweightKg'],
+    [4, 'WeightClassKg'],
+    [6, 'Squat1Kg'],
+    [8, 'Squat2Kg'],
+    [10, 'Squat3Kg'],
+    [11, 'Best3SquatKg'],
+    [13, 'Bench1Kg'],
+    [15, 'Bench2Kg'],
+    [17, 'Bench3Kg'],
+    [18, 'Best3BenchKg'],
+    [20, 'Deadlift1Kg'],
+    [22, 'Deadlift2Kg'],
+    [24, 'Deadlift3Kg'],
+    [25, 'Best3DeadliftKg'],
+    [26, 'TotalKg'],
+  ]);
+  return map;
+}
+
 function powerliftingDivisionMap() {
   const divisionMap = new Map([
     [29, 'Novice'],
@@ -167,6 +190,9 @@ async function processXlsFile(tableInfo) {
         columnMap = deadliftColumnPositions2();
         divisionColumnMap = deadliftDivisionMap2();
         break;
+      case 'SBDceara':
+        columnMap = powerliftingCearaColumnPositions();
+        divisionColumnMap = powerliftingDivisionMap();
     }
 
     let workbook = new Excel.Workbook();

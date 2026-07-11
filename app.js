@@ -180,6 +180,9 @@ function convertResultsHtmlToJson(meetEventInfo) {
   htmlContent = htmlContent.replaceAll('</strike>', '');
   htmlContent = htmlContent.replaceAll('<td class="nolift">', '<td>-');
 
+  //remove hidden columns
+  htmlContent = htmlContent.replaceAll(/<td class="hidden-td">[A-Z\d]+<\/td>/g, '');
+
   // cleanup
   htmlContent = htmlContent.replaceAll('&nbsp;', '');
   htmlContent = htmlContent.replaceAll('&nbsp;', '');
@@ -613,11 +616,23 @@ async function main() {
   //await processCblbMeet('2025-08-07', 'Brazil', 'MG', 'Uberlândia', 'Campeonato Mineiro de Powerlifting e Supino', 'MG', 10);
   //await processCblbMeet('2025-08-07', 'Brazil', 'MG', 'Uberlândia', 'Campeonato Mineiro de Powerlifting e Supino', 'MG', 12);
   //await processCblbMeet('2025-08-16', 'Brazil', 'SC', 'Joinville', 'Campeonato Catarinense de Supino e Terra', 'SC', 12);
-  await processCblbMeet('2025-08-16', 'Brazil', 'SC', 'Joinville', 'Campeonato Catarinense de Supino e Terra', 'SC', 13);
-  //
+  //await processCblbMeet('2025-08-16', 'Brazil', 'SC', 'Joinville', 'Campeonato Catarinense de Supino e Terra', 'SC', 13);
+  //await processCblbMeet('2025-09-27', 'Brazil', 'BA', 'Vitória da Conquista', 'Campeonato Universitário Baiano Clássico', 'BA', 1);
+  //await processCblbMeet('2025-10-18', 'Brazil', 'RS', 'Porto Alegre', 'Campeonato Gaúcho de Powerlifting e Supino', 'RS', 1);
+  //await processCblbMeet('2025-10-18', 'Brazil', 'SC', 'Campos Novos', 'Campeonato Catarinense de Powerlifting', 'SC', 14);
+  //await processCblbMeet('2025-11-18', 'Brazil', 'SP', 'Ribeirão Preto', 'Campeonato Paulista de Powerlifting', 'BR', 78);
+  //await processCblbMeet('2025-11-20', 'Brazil', 'PR', 'Campina Grande do Sul', 'Campeonato Paranaense de Powerlifting Open Master Estreantes', 'PR', 9);
+  //await processCblbMeet('2025-11-20', 'Brazil', 'PR', 'Campina Grande do Sul', 'Campeonato Paranaense de Powerlifting Equipado', 'PR', 10);
+  //await processCblbMeet('2025-11-20', 'Brazil', 'MG', 'Monte Sião', 'Copa Mineira de Powerlifting e Supino', 'MG', 13);
+  
+  //await processCblbMeet('2026-02-22', 'Brazil', 'MG', 'Lagoa Santa', 'Campeonato Brasileiro de Powerlifting Clássico', 'BR', 80);
+  //await processCblbMeet('2026-02-28', 'Brazil', 'MG', 'Lagoa Santa', 'Campeonato Brasileiro de Supino Clássico', 'BR', 81);
+  //await processCblbMeet('2026-03-01', 'Brazil', 'MG', 'Lagoa Santa', 'Campeonato Brasileiro de Supino Equipado', 'BR', 82);
 
-  return;
 
+  //return;
+
+  
   let xlsEventData = {
     meetDate: '2022-06-18',
     meetCountry: 'Brazil',
@@ -664,9 +679,8 @@ async function main() {
         event: 'SBD',
       }
     ],
-  };*/
-
-  /*
+  };
+  
   xlsEventData = {
     meetDate: '2023-03-10',
     meetCountry: 'Brazil',
@@ -690,8 +704,26 @@ async function main() {
       },
     ],
   };
+  */
+  
+  xlsEventData = {
+    meetDate: '2025-01-01',
+    meetCountry: 'Brazil',
+    meetState: 'CE',
+    meetTown: 'Curitiba',
+    meetName: 'Cearense',
+    tables: [
+      {
+        filePath: 'C:\\Users\\victo\\Downloads\\ceara2025fem.xlsm',
+        tableName: 'ATE 52KG',
+        sex: 'F',
+        equipment: 'Raw',
+        event: 'SBDceara',
+      }
+    ],
+  };
 
-  await processXlsMeet(xlsEventData);*/
+  await processXlsMeet(xlsEventData);
 }
 
 main();

@@ -3,7 +3,7 @@ const fs = require('fs');
 
 const utils = require('./utils.js');
 
-const baseUrl = 'https://www.powerlifting-ipf.com.br/php/resultados.php';
+const baseUrl = 'https://www.powerlifting-ipf.com.br/paginas/resultados.php';
 const htmlFolder = './temp';
 
 const usePost = true;
@@ -59,7 +59,7 @@ async function postHtml(baseUrl, federation, meetCode, tourney, sex) {
       const options = {
         hostname: 'www.powerlifting-ipf.com.br',
         port: 443,
-        path: '/php/resultados.php',
+        path: '/paginas/resultados.php',
         method: 'POST',
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
