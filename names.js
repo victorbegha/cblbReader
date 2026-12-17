@@ -28,6 +28,7 @@ function fixName(name) {
     ['Turnambey Claudio', 'Turnambey Cláudio'],
     ['Gusmao', 'Gusmão'],
     ['Cleverson Luis', 'Cléverson Luís'],
+    ['Walter Luis', 'Walter Luís'],
     ['Flavio Araujo', 'Flávio Araújo'],
     ['Otavio', 'Otávio'],
     ['Marcos Gandra', 'Marcos Vinicius Gandra de Souza'],
@@ -35,6 +36,7 @@ function fixName(name) {
     ['Carita Andrea', 'Cárita Andréa'],
     ['Goncalves', 'Gonçalves'],
     ['Maria Vitoria Gauterio Bernadote', 'Maria Vitória Gauterio Bernadote'],
+    ['Maria Vitoria Bernadotte', 'Maria Vitória Bernadotte'],
     ['Vitoria', 'Vitória'],
     ['Olicio', 'Olício'],
     ['Simoes', 'Simões'],
@@ -53,7 +55,11 @@ function fixName(name) {
     ['Bernabe', 'Bernabé'],
     ['Mauricio', 'Maurício'],
     ['Mendonca', 'Mendonça'],
-    ['Guimaraes', 'Guimarães']
+    ['Guimaraes', 'Guimarães'],
+    ['Mercia', 'Mércia'],
+    ['Galvao', 'Galvão'],
+    ['Lourenco', 'Lourenço'],
+    ['Brandao', 'Brandão']
   ];
 
   namesToReplace.forEach(function (pair) {

@@ -128,6 +128,7 @@ function convertResultsHtmlToJson(meetEventInfo) {
   htmlContent = htmlContent.replaceAll(';=""', '');
   htmlContent = htmlContent.replaceAll('<th colspan="01" <="" th="">', '<th colspan="01"></th><th>');
   htmlContent = htmlContent.replaceAll('<th colspan="01"</th>', '<th colspan="01"></th><th>'); // ver copa SC 10 torn 1 f
+  htmlContent = htmlContent.replaceAll(/(<th\b[^<>]*)<\/th>/g, '$1></th>');
 
   htmlContent = minify(htmlContent, {
     collapseWhitespace: true,
@@ -135,11 +136,15 @@ function convertResultsHtmlToJson(meetEventInfo) {
     minifyJS: true,
   });
 
-  let meetData = htmlContent.match(/titcamp">(?<meetTitle>.+?)<br>(?<meetDay>\d{2})\/(?<meetMonth>\d{2})\/(?<meetYear>\d{4})/);
+  let meetData = htmlContent.match(/titcamp">(?<meetTitle>.+?)<br>(?<meetDates>(?<meetDay>\d{2})\/(?<meetMonth>\d{2})\/(?<meetYear>\d{4}) a (?<meetEndDay>\d{2})\/(?<meetEndMonth>\d{2})\/(?<meetEndYear>\d{4})).*(titfem|titmas)">(?<meetSex>[A-Z]+)/);
   meetEventInfo.title = utils.titleCase(meetData.groups['meetTitle']);
   meetEventInfo.date = meetData.groups['meetYear'] + '-' + meetData.groups['meetMonth'] + '-' + meetData.groups['meetDay'];
 
   htmlContent = htmlContent.match(/<!-- TABELA COM RESULTADOS -->.+?<\/table>/)[0];
+
+  meetEventInfo.originalTitle = meetData.groups['meetTitle'] + ' ' + meetData.groups['meetDates'] + ' - ' +  meetData.groups['meetSex']
+  meetEventInfo.originalHtml = htmlContent;
+
   htmlContent = htmlContent.replaceAll(/&nbsp;/g, '');
   htmlContent = htmlContent.replaceAll(/&nbsp/g, '');
   htmlContent = htmlContent.replaceAll(/&times;/g, '');
@@ -515,14 +520,23 @@ function generateEntriesCsv(meet) {
 
 function generateMeetFiles(meet) {
   let meetCsvContent = 'Federation,Date,MeetCountry,MeetState,MeetTown,MeetName\n';
-  meetCsvContent += meet.federation + ',' + meet.date + ',' + meet.country + ',' + meet.state + ',' + meet.town + ',' + meet.name.replace(/,/g, '\\,');
+  meetCsvContent += meet.federation + ',' + meet.date + ',' + meet.country + ',' + meet.state + ',' + meet.town + ',' + meet.name.replace(/,/g, '');
   utils.writeStringToFile(meetCsvContent, outputFolder + '/meet.csv');
 
-  let urlsContent = '';
+  let urlsContent = '// After changes in the federation\'s website, URLs are no longer accessible through GET or direct linking; the URLs will still be preserved\n'
+  urlsContent += '// here as these exact parameters may still currently be used to build a POST request or to manually search the meet on the website.\n\n';
   meet.meetEventsInfo.forEach(function (meetEventInfo) {
     urlsContent += meetEventInfo.url + '\n';
   });
   utils.writeStringToFile(urlsContent, outputFolder + '/URL');
+
+  let originalsContent = '<!-- Meet result tables are preserved exactly as in the original website; extraneous HTML, CSS and Javascript are removed. -->\n';
+  originalsContent += '<!-- As a single meet may have results in multiple pages (ex. one for female powerlifting, male powerlifting, female bench press, etc), originals are also joined into a single HTML file for brevity. -->\n';
+  meet.meetEventsInfo.forEach(function (meetEventInfo) {
+    originalsContent += '\n' + meetEventInfo.originalTitle +'<br>\n'
+    originalsContent += meetEventInfo.originalHtml + '<br><br>\n';
+  });
+  utils.writeStringToFile(originalsContent, outputFolder + '/original.html');
 }
 
 async function processCblbMeet(meetDate, meetCountry, meetState, meetTown, meetName, cblbFederation, championshipId) {
@@ -629,8 +643,20 @@ async function main() {
   //await processCblbMeet('2026-02-28', 'Brazil', 'MG', 'Lagoa Santa', 'Campeonato Brasileiro de Supino Clássico', 'BR', 81);
   //await processCblbMeet('2026-03-01', 'Brazil', 'MG', 'Lagoa Santa', 'Campeonato Brasileiro de Supino Equipado', 'BR', 82);
 
+  //await processCblbMeet('2026-03-21', 'Brazil', 'PR', 'Curitiba', 'Campeonato Paranaense de Powerlifting Supino e Terra Expofit', 'PR', 11);
+  //await processCblbMeet('2026-04-08', 'Brazil', 'SC', 'Blumenau', 'Campeonato Brasileiro de Powerlifting Sub-Junior, Junior e Universitário', 'BR', 83);
+  //await processCblbMeet('2026-04-25', 'Brazil', 'SP', 'Campinas', 'Campeonato Brasileiro de Powerlifting Equipado', 'BR', 84);
+  //await processCblbMeet('2026-05-09', 'Brazil', 'MG', 'Belo Horizonte', 'Copa Belo Horizonte de Levantamento Terra', 'MG', 14);
+  //await processCblbMeet('2026-06-06', 'Brazil', 'RS', 'Porto Alegre', 'Campeonato Gaúcho de Powerlifting e Supino', 'RS', 2);
+  //await processCblbMeet('2026-06-25', 'Brazil', 'PR', 'Campina Grande do Sul', 'Campeonato Paranaense de Powerlifting Sub-Junior, Junior, Universitário e Equipado', 'PR', 12);
+  //await processCblbMeet('2026-07-09', 'Brazil', 'SP', 'Campinas', 'Campeonato Paulista de Powerlifting e Supino Clássico', 'BR', 85);
+  //await processCblbMeet('2026-07-24', 'Brazil', 'MG', 'Monte Sião', 'Campeonato Mineiro de Powerlifting e Supino', 'MG', 15);
+  await processCblbMeet('2026-07-25', 'Brazil', 'SC', 'São Bento do Sul', 'Copa SC Troféu Maurício Laurindo', 'SC', 15);
+  //await processCblbMeet('2026-09-05', 'Brazil', 'SP', 'Campinas', 'Campeonato Paulista de Powerlifting Equipado', 'BR', 86);
+  //await processCblbMeet('2026-09-25', 'Brazil', 'BA', 'Vitória da Conquista', 'V Campeonato Baiano de Powerlifting', 'BA', 3);
+  //await processCblbMeet('2026-11-19', 'Brazil', 'PR', 'Campina Grande do Sul', 'Campeonato Paranaense de Powerlifting Open e Masters', 'PR', 13);
 
-  //return;
+  return;
 
   
   let xlsEventData = {

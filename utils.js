@@ -26,11 +26,11 @@ function writeStringToFile(htmlContent, path) {
 }
 
 function defineEventFromHtml(htmlContent) {
-  if (htmlContent.includes('Agachamento')) {
+  if (htmlContent.includes('>Agachamento')) {
     return 'SBD';
-  } else if (htmlContent.includes('Supino')) {
+  } else if (htmlContent.includes('>Supino')) {
     return 'B';
-  } else if (htmlContent.includes('Levantamento Terra')) {
+  } else if (htmlContent.includes('>Levantamento Terra')) {
     return 'D';
   }
 }
